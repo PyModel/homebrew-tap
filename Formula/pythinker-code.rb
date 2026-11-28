@@ -1,26 +1,26 @@
 class PythinkerCode < Formula
   desc "Terminal-native AI engineering agent by PyModel"
   homepage "https://code.pythinker.com"
-  version "2.8.0"
+  version "3.0.1"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/PyModel/pythinker-code/releases/download/%40pymodel%2Fpythinker-code%402.8.0/pythinker-code-darwin-arm64.tar.gz"
-      sha256 "4055155bba63a374ae011d2a8a24a4e1b7918efa781810f0f584a58f20f463b9"
+      url "https://github.com/PyModel/pythinker-code/releases/download/%40pymodel%2Fpythinker-code%403.0.1/pythinker-code-darwin-arm64.tar.gz"
+      sha256 "51a41c85380534a8ffb7a27d781418048ae64078fad8cd0681d0e96cafb12e98"
     else
-      url "https://github.com/PyModel/pythinker-code/releases/download/%40pymodel%2Fpythinker-code%402.8.0/pythinker-code-darwin-x64.tar.gz"
-      sha256 "fb0409189755f3db5b651e0bff0d7c312ff27d590b718623abb90ac9bc547154"
+      url "https://github.com/PyModel/pythinker-code/releases/download/%40pymodel%2Fpythinker-code%403.0.1/pythinker-code-darwin-x64.tar.gz"
+      sha256 "7abccea3f96b6bbad6d1e3d74d0733616830fda5637643245c33a61c2fffd5b3"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/PyModel/pythinker-code/releases/download/%40pymodel%2Fpythinker-code%402.8.0/pythinker-code-linux-arm64.tar.gz"
-      sha256 "08ab141f5d2ad3e5775329fec647bc8b23510d4fd13fab334daa4022e7c711ff"
+      url "https://github.com/PyModel/pythinker-code/releases/download/%40pymodel%2Fpythinker-code%403.0.1/pythinker-code-linux-arm64.tar.gz"
+      sha256 "cb46c03be55718647b365d0073eec04ab8c7c30d9256a40a17fcd926f552f884"
     else
-      url "https://github.com/PyModel/pythinker-code/releases/download/%40pymodel%2Fpythinker-code%402.8.0/pythinker-code-linux-x64.tar.gz"
-      sha256 "ba840dbbc46939afc8fcbd7fa31b671da7581c1587e23703ec7c109a3001281f"
+      url "https://github.com/PyModel/pythinker-code/releases/download/%40pymodel%2Fpythinker-code%403.0.1/pythinker-code-linux-x64.tar.gz"
+      sha256 "82e11e859014fb72b2058c3bccf43f3d2e4471fc4169f55f9348b1e027f8dd86"
     end
   end
 
