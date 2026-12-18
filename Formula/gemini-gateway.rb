@@ -1,26 +1,26 @@
 class GeminiGateway < Formula
   desc "Pure Rust HTTP/2 Gemini gateway, OpenAI/Anthropic/Vertex API, and MCP server"
   homepage "https://pymodel.github.io/gemini-mcp/"
-  version "0.5.0"
+  version "0.6.0"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/PyModel/gemini-mcp/releases/download/v0.5.0/gemini-gateway-aarch64-apple-darwin.tar.gz"
-      sha256 "7fc4daceda53fd28ba557fcff04d03d21b80d94f71020b4e6cd09cd2f9954a1e"
+      url "https://github.com/PyModel/gemini-mcp/releases/download/v0.6.0/gemini-gateway-aarch64-apple-darwin.tar.gz"
+      sha256 "3e41887d438250f2b16726d38438d11583011a2468bd41cc9a8774ff2c09c240"
     else
-      url "https://github.com/PyModel/gemini-mcp/releases/download/v0.5.0/gemini-gateway-x86_64-apple-darwin.tar.gz"
-      sha256 "991a75fe0eec8b9055dc8d0b7f924865bdca6d0a16e3b93ebac944041896b261"
+      url "https://github.com/PyModel/gemini-mcp/releases/download/v0.6.0/gemini-gateway-x86_64-apple-darwin.tar.gz"
+      sha256 "6f901a1ac85630cb755d04346b6e61cab2dd9c814f5d7c2d11f9f44b74b9470f"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/PyModel/gemini-mcp/releases/download/v0.5.0/gemini-gateway-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "90bdd64f6a7b8f15568fe9641ee1aa78491449f071278b3b57eff3f401b1937a"
+      url "https://github.com/PyModel/gemini-mcp/releases/download/v0.6.0/gemini-gateway-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "b941c1e4eb1a20be295c05e267cab0ee2ed23cc65bc991b547efe3db0284f758"
     else
-      url "https://github.com/PyModel/gemini-mcp/releases/download/v0.5.0/gemini-gateway-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "0eb4543a82178548639f80530638c9f5cc079ba764ebfbb2c61228267908148c"
+      url "https://github.com/PyModel/gemini-mcp/releases/download/v0.6.0/gemini-gateway-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "749c982af3c126b712b78e8383aac4e8b607ce8890505edac23c8e7f904bce46"
     end
   end
 
