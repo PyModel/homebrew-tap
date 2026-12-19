@@ -18,11 +18,19 @@ Official [Homebrew](https://brew.sh) formulae for [PyModel](https://github.com/P
 
 ## Install
 
-| Formula | What it does | Command |
-| --- | --- | --- |
-| [`agy-fast-rs`](https://github.com/PyModel/agy-fast-rs) | MCP server and CLI accelerator for Google Antigravity | `brew install pymodel/tap/agy-fast-rs` |
-| [`gemini-gateway`](https://github.com/PyModel/gemini-mcp) | Local Gemini gateway with OpenAI, Anthropic, Vertex, and MCP APIs | `brew install pymodel/tap/gemini-gateway` |
-| [`pythinker-code`](https://github.com/PyModel/pythinker-code) | AI coding agent for your terminal | `brew install pymodel/tap/pythinker-code` |
+| Formula | What it does |
+| --- | --- |
+| [`agy-fast-rs`](https://github.com/PyModel/agy-fast-rs) | MCP server and CLI accelerator for Google Antigravity |
+| [`gemini-gateway`](https://github.com/PyModel/gemini-mcp) | Local Gemini gateway with OpenAI, Anthropic, Vertex, and MCP APIs |
+| [`pythinker-code`](https://github.com/PyModel/pythinker-code) | AI coding agent for your terminal |
+
+Run the command for the tool you want:
+
+```sh
+brew install pymodel/tap/agy-fast-rs
+brew install pymodel/tap/gemini-gateway
+brew install pymodel/tap/pythinker-code
+```
 
 The full name `pymodel/tap/<formula>` adds the tap and trusts only that formula. You do not need to run `brew tap` first.
 
@@ -34,7 +42,7 @@ The full name `pymodel/tap/<formula>` adds the tap and trusts only that formula.
 | `gemini-gateway` | `gemini-gateway init`, then follow the [setup steps](https://github.com/PyModel/gemini-mcp#how-it-works) |
 | `pythinker-code` | `pythinker` in your project directory |
 
-To read these notes again after an install, run `brew info pymodel/tap/<formula>`.
+`brew info pymodel/tap/<formula>` shows the setup notes for `agy-fast-rs` and `gemini-gateway` again.
 
 ## Releases
 
