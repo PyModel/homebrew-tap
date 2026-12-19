@@ -1,26 +1,26 @@
 class AgyFastRs < Formula
   desc "Pure-Rust MCP server and CLI tool accelerator for Google Antigravity"
   homepage "https://pymodel.github.io/agy-fast-rs/"
-  version "0.2.0"
+  version "0.3.0"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/PyModel/agy-fast-rs/releases/download/v0.2.0/agy-fast-rs-aarch64-apple-darwin.tar.gz"
-      sha256 "5a26a9c8f100b2c2b4f120d0e7a23ecc1db3af26b0753917e9d9decfb86aecb3"
+      url "https://github.com/PyModel/agy-fast-rs/releases/download/v0.3.0/agy-fast-rs-aarch64-apple-darwin.tar.gz"
+      sha256 "31f822e67774eea6757c9eb419a46224ee5f28c7070cf61553184a98476b8342"
     else
-      url "https://github.com/PyModel/agy-fast-rs/releases/download/v0.2.0/agy-fast-rs-x86_64-apple-darwin.tar.gz"
-      sha256 "f0dc42406e49c4c5626784bc6138ec80aebd2f8c026f5399476a4eaa00596344"
+      url "https://github.com/PyModel/agy-fast-rs/releases/download/v0.3.0/agy-fast-rs-x86_64-apple-darwin.tar.gz"
+      sha256 "ccb4798e47426a71af5d7673aec97480b7efc506e0312d841e826f592e49f1a6"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/PyModel/agy-fast-rs/releases/download/v0.2.0/agy-fast-rs-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "e49694f20a56e48e47df0f330e09e43532aa1c201b6685980b6c2f649a39187b"
+      url "https://github.com/PyModel/agy-fast-rs/releases/download/v0.3.0/agy-fast-rs-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "81468c8ce64203a1722a775238cc951f35f0bee80eccf36f1a3a22252135d787"
     else
-      url "https://github.com/PyModel/agy-fast-rs/releases/download/v0.2.0/agy-fast-rs-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "6dd80351029a2aaf62c4a76afb81860349dd33b5caa73bd86637d45c63cb99d4"
+      url "https://github.com/PyModel/agy-fast-rs/releases/download/v0.3.0/agy-fast-rs-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "debabbd774731a8f3b5f229cda62ed96f831b36fd179fc129799ac8b88f2c652"
     end
   end
 
