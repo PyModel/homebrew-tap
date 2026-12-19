@@ -1,7 +1,6 @@
 class GeminiGateway < Formula
   desc "Pure Rust HTTP/2 Gemini gateway, OpenAI/Anthropic/Vertex API, and MCP server"
   homepage "https://pymodel.github.io/gemini-mcp/"
-  version "0.7.0"
   license "MIT"
 
   on_macos do
