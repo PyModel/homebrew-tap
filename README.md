@@ -1,46 +1,62 @@
-# PyModel Homebrew Tap
-
-Official Homebrew formulae for PyModel tools.
-
-## Formulae
-
-### `agy-fast-rs`
-
-<p>
-  <a href="https://github.com/PyModel/agy-fast-rs/releases"><img src="https://img.shields.io/github/v/release/PyModel/agy-fast-rs?style=flat-square&logo=github&logoColor=white&label=Release&color=0F172A" alt="agy-fast-rs Release" /></a>
-  <a href="https://github.com/PyModel/agy-fast-rs/releases"><img src="https://img.shields.io/github/downloads/PyModel/agy-fast-rs/total?style=flat-square&logo=github&logoColor=white&label=Downloads&color=1A88FF" alt="agy-fast-rs Downloads" /></a>
-  <a href="https://github.com/PyModel/agy-fast-rs/releases/latest"><img src="https://img.shields.io/github/downloads/PyModel/agy-fast-rs/latest/total?style=flat-square&logo=github&logoColor=white&label=Latest%20Downloads&color=0EA5E9" alt="agy-fast-rs Latest Downloads" /></a>
+<p align="center">
+  <img src="assets/banner.svg" alt="PyModel: official Homebrew tap, command-line tools for macOS and Linux" width="100%">
 </p>
 
-Pure-Rust MCP server and CLI tool accelerator for Google Antigravity (`agy-fast-mcp` + `agy-fast`).
-
-```sh
-brew install pymodel/tap/agy-fast-rs
-agy-fast install
-```
-
-### `gemini-gateway`
-
-<p>
-  <a href="https://github.com/PyModel/gemini-mcp/releases"><img src="https://img.shields.io/github/v/release/PyModel/gemini-mcp?style=flat-square&logo=github&logoColor=white&label=Release&color=0F172A" alt="gemini-gateway Release" /></a>
-  <a href="https://github.com/PyModel/gemini-mcp/releases"><img src="https://img.shields.io/github/downloads/PyModel/gemini-mcp/total?style=flat-square&logo=github&logoColor=white&label=Downloads&color=1A88FF" alt="gemini-gateway Downloads" /></a>
+<p align="center">
+  <a href="https://github.com/PyModel/homebrew-tap/actions/workflows/tests.yml"><img src="https://img.shields.io/github/actions/workflow/status/PyModel/homebrew-tap/tests.yml?branch=main&style=flat-square&logo=homebrew&logoColor=white&label=brew%20test-bot" alt="brew test-bot status"></a>
 </p>
 
-Pure-Rust HTTP/2 Gemini gateway, OpenAI/Anthropic/Vertex API, and MCP server.
-
-```sh
-brew install pymodel/tap/gemini-gateway
-```
-
-### `pythinker-code`
-
-<p>
-  <a href="https://www.npmjs.com/package/@pymodel/pythinker-code"><img src="https://img.shields.io/npm/v/%40pymodel%2Fpythinker-code?style=flat-square&logo=npm&logoColor=white&label=npm&color=CB3837" alt="pythinker-code npm version" /></a>
-  <a href="https://www.npmjs.com/package/@pymodel/pythinker-code"><img src="https://img.shields.io/npm/dt/%40pymodel%2Fpythinker-code?style=flat-square&logo=npm&logoColor=white&label=Downloads&color=1A88FF" alt="pythinker-code npm downloads" /></a>
+<p align="center">
+  <a href="#install">Install</a> ·
+  <a href="#releases">Releases</a> ·
+  <a href="#update-and-uninstall">Update and uninstall</a> ·
+  <a href="#support">Support</a> ·
+  <a href="https://pymodel.com">pymodel.com</a>
 </p>
 
-Formula versions track npm releases of [`@pymodel/pythinker-code`](https://www.npmjs.com/package/@pymodel/pythinker-code).
+Official [Homebrew](https://brew.sh) formulae for [PyModel](https://github.com/PyModel) tools. Each formula installs a prebuilt binary for macOS or Linux, on arm64 or x86_64, and pins its SHA-256 checksum.
+
+## Install
+
+| Formula | What it does | Command |
+| --- | --- | --- |
+| [`agy-fast-rs`](https://github.com/PyModel/agy-fast-rs) | MCP server and CLI accelerator for Google Antigravity | `brew install pymodel/tap/agy-fast-rs` |
+| [`gemini-gateway`](https://github.com/PyModel/gemini-mcp) | Local Gemini gateway with OpenAI, Anthropic, Vertex, and MCP APIs | `brew install pymodel/tap/gemini-gateway` |
+| [`pythinker-code`](https://github.com/PyModel/pythinker-code) | AI coding agent for your terminal | `brew install pymodel/tap/pythinker-code` |
+
+The full name `pymodel/tap/<formula>` adds the tap and trusts only that formula. You do not need to run `brew tap` first.
+
+### First run
+
+| Formula | Start with |
+| --- | --- |
+| `agy-fast-rs` | `agy-fast install`, then `agy-fast doctor` |
+| `gemini-gateway` | `gemini-gateway init`, then follow the [setup steps](https://github.com/PyModel/gemini-mcp#how-it-works) |
+| `pythinker-code` | `pythinker` in your project directory |
+
+To read these notes again after an install, run `brew info pymodel/tap/<formula>`.
+
+## Releases
+
+| Formula | Latest | Downloads | Notes |
+| --- | --- | --- | --- |
+| `agy-fast-rs` | <a href="https://github.com/PyModel/agy-fast-rs/releases/latest"><img src="https://img.shields.io/github/v/release/PyModel/agy-fast-rs?style=flat-square&logo=github&logoColor=white&label=Release&color=0F172A" alt="agy-fast-rs latest release"></a> | <a href="https://github.com/PyModel/agy-fast-rs/releases"><img src="https://img.shields.io/github/downloads/PyModel/agy-fast-rs/total?style=flat-square&logo=github&logoColor=white&label=Downloads&color=1A88FF" alt="agy-fast-rs total downloads"></a> <a href="https://github.com/PyModel/agy-fast-rs/releases/latest"><img src="https://img.shields.io/github/downloads/PyModel/agy-fast-rs/latest/total?style=flat-square&logo=github&logoColor=white&label=Latest%20Downloads&color=0EA5E9" alt="agy-fast-rs downloads of the latest release"></a> | [Changelog](https://github.com/PyModel/agy-fast-rs/blob/main/CHANGELOG.md) |
+| `gemini-gateway` | <a href="https://github.com/PyModel/gemini-mcp/releases/latest"><img src="https://img.shields.io/github/v/release/PyModel/gemini-mcp?style=flat-square&logo=github&logoColor=white&label=Release&color=0F172A" alt="gemini-gateway latest release"></a> | <a href="https://github.com/PyModel/gemini-mcp/releases"><img src="https://img.shields.io/github/downloads/PyModel/gemini-mcp/total?style=flat-square&logo=github&logoColor=white&label=Downloads&color=1A88FF" alt="gemini-gateway total downloads"></a> | [Changelog](https://github.com/PyModel/gemini-mcp/blob/main/CHANGELOG.md) |
+| `pythinker-code` | <a href="https://www.npmjs.com/package/@pymodel/pythinker-code"><img src="https://img.shields.io/npm/v/%40pymodel%2Fpythinker-code?style=flat-square&logo=npm&logoColor=white&label=npm&color=CB3837" alt="pythinker-code npm version"></a> | <a href="https://www.npmjs.com/package/@pymodel/pythinker-code"><img src="https://img.shields.io/npm/dt/%40pymodel%2Fpythinker-code?style=flat-square&logo=npm&logoColor=white&label=Downloads&color=1A88FF" alt="pythinker-code npm downloads"></a> | [Changelog](https://github.com/PyModel/pythinker-code/blob/main/apps/pythinker-code/CHANGELOG.md) |
+
+Each product repository publishes its own releases. Its release workflow then updates the formula here, so a new version reaches Homebrew without a manual step.
+
+## Update and uninstall
 
 ```sh
-brew install pymodel/tap/pythinker-code
+brew update
+brew upgrade pymodel/tap/<formula>
+
+brew uninstall pymodel/tap/<formula>
 ```
+
+## Support
+
+- **A tool does not work as expected:** open an issue in its repository: [agy-fast-rs](https://github.com/PyModel/agy-fast-rs/issues), [gemini-mcp](https://github.com/PyModel/gemini-mcp/issues), or [pythinker-code](https://github.com/PyModel/pythinker-code/issues).
+- **A formula does not install:** open an issue [here](https://github.com/PyModel/homebrew-tap/issues) with the output of `brew config` and `brew install --verbose pymodel/tap/<formula>`.
+- **You want to change a formula:** release workflows generate the files in `Formula/`, so the next release overwrites manual edits. Change the generator in the product repository.
