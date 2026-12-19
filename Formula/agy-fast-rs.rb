@@ -1,7 +1,6 @@
 class AgyFastRs < Formula
   desc "Pure-Rust MCP server and CLI tool accelerator for Google Antigravity"
   homepage "https://pymodel.github.io/agy-fast-rs/"
-  version "0.4.0"
   license "MIT"
 
   on_macos do

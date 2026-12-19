@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" role="img" aria-labelledby="title desc">
+  <title id="title">PyModel Homebrew tap</title>
+  <desc id="desc">PyModel prism logo with the line Official Homebrew tap, next to a terminal that runs brew tap pymodel/tap</desc>
+
+  <style>
+    :root {
+      --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .rise {
+      animation: rise 650ms var(--ease-expo) both;
+    }
+    .d1 { animation-delay: 80ms; }
+    .d2 { animation-delay: 200ms; }
+    .d3 { animation-delay: 320ms; }
+    .mark path { animation: fade 450ms var(--ease-expo) both; }
+    .mark path:nth-of-type(1) { animation-delay: 80ms; }
+    .mark path:nth-of-type(2) { animation-delay: 200ms; }
+    .mark path:nth-of-type(3) { animation-delay: 320ms; }
+    .flare { animation: fade 900ms var(--ease-expo) 500ms both; }
+    .term { animation: fade 600ms var(--ease-expo) 300ms both; }
+    .sweep { animation: sweep 1500ms var(--ease-expo) 400ms both; }
+    .type-cover {
+      transform-box: fill-box;
+      transform-origin: right center;
+      transform: scaleX(0);
+      animation: type 900ms steps(20, end) 1000ms both;
+    }
+    .out { animation: rise 380ms var(--ease-expo) both; }
+    .o1 { animation-delay: 2150ms; }
+    .o2 { animation-delay: 2280ms; }
+    .o3 { animation-delay: 2410ms; }
+    .o4 { animation-delay: 2540ms; }
+    .prompt2 { animation: fade 350ms var(--ease-expo) 2750ms both; }
+    .caret { animation: blink 1100ms steps(2, jump-none) 3100ms infinite; }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fade {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    @keyframes sweep {
+      from { transform: translateX(-980px); }
+      to   { transform: translateX(0); }
+    }
+    @keyframes type {
+      from { transform: scaleX(1); }
+      to   { transform: scaleX(0); }
+    }
+    @keyframes blink {
+      0%, 49% { opacity: 0.9; }
+      50%, 100% { opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0ms !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
+  </style>
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#101218"/>
+      <stop offset="1" stop-color="#0b0c10"/>
+    </linearGradient>
+
+    <linearGradient id="hairline" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#00d9b5" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#2594fb" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#7554e8" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="flareGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#00d9b5" stop-opacity="0"/>
+      <stop offset="0.35" stop-color="#00d9b5" stop-opacity="0.5"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.8"/>
+      <stop offset="0.65" stop-color="#7554e8" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#7554e8" stop-opacity="0"/>
+    </linearGradient>
+
+    <radialGradient id="glow" cx="0.2" cy="0.5" r="0.55">
+      <stop offset="0" stop-color="#2594fb" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#2594fb" stop-opacity="0"/>
+    </radialGradient>
+
+    <clipPath id="panelClip">
+      <rect x="0.5" y="0.5" width="1199" height="319" rx="18"/>
+    </clipPath>
+
+    <filter id="flareBlur" x="-20%" y="-400%" width="140%" height="900%">
+      <feGaussianBlur stdDeviation="2"/>
+    </filter>
+
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.05" intercept="0"/></feComponentTransfer>
+      <feComposite operator="in" in2="SourceGraphic"/>
+    </filter>
+  </defs>
+
+  <!-- matte panel -->
+  <rect x="0.5" y="0.5" width="1199" height="319" rx="18" fill="url(#bg)" stroke="#262a38"/>
+  <rect x="0.5" y="0.5" width="1199" height="319" rx="18" fill="url(#glow)"/>
+  <!-- fine digital grain -->
+  <rect x="0.5" y="0.5" width="1199" height="319" rx="18" fill="#ffffff" filter="url(#grain)"/>
+
+  <!-- top hairline, one entrance sweep -->
+  <g clip-path="url(#panelClip)">
+    <rect class="sweep" x="120" y="0.5" width="960" height="1.5" fill="url(#hairline)"/>
+  </g>
+
+  <!-- anamorphic flare behind the prism, visible through its transparent seams -->
+  <g class="flare" clip-path="url(#panelClip)">
+    <rect x="20" y="158.75" width="460" height="2.5" fill="url(#flareGrad)" filter="url(#flareBlur)" opacity="0.45"/>
+    <rect x="112" y="159.4" width="110" height="1.2" fill="url(#flareGrad)" opacity="0.8"/>
+  </g>
+
+  <!-- horizontal lockup from PyModel-01-Refined-Prism 02-horizontal/pymodel-logo-horizontal-color-white.svg, scaled as one unit -->
+  <g transform="translate(82.56 62.56) scale(1.12)">
+    <g class="mark" transform="translate(12 12)">
+      <path fill="#00d9b5" d="M0 48 L74 0 L92.6483 12.1931 L44.284 78.9312 L0 103.4287 Z"/>
+      <path fill="#2594fb" d="M99.3517 16.5761 L126 34 L126 109.6843 L53.2367 80.2106 Z"/>
+      <path fill="#7554e8" d="M121.5396 116.509 L62 150 L3.7146 110.5164 L47.2667 86.4237 Z"/>
+    </g>
+    <g class="rise d2">
+      <g transform="translate(160 52.83)" fill="#ffffff">
+        <path transform="translate(-4.216 50.32) scale(0.068 -0.068)" d="M339 252H233V0H62V702H339Q423 702 481.0 673.0Q539 644 568.0 593.0Q597 542 597 476Q597 415 569.0 364.5Q541 314 483.0 283.0Q425 252 339 252ZM423 476Q423 518 399.0 541.0Q375 564 326 564H233V388H326Q375 388 399.0 411.0Q423 434 423 476Z"/>
+        <path transform="translate(36.856 50.32) scale(0.068 -0.068)" d="M632 558 282 -265H98L226 19L-1 558H190L319 209L447 558Z"/>
+        <path transform="translate(78.472 50.32) scale(0.068 -0.068)" d="M857 702V0H686V421L529 0H391L233 422V0H62V702H264L461 216L656 702Z"/>
+        <path transform="translate(139.536 50.32) scale(0.068 -0.068)" d="M28 279Q28 365 66.0 430.5Q104 496 170.0 531.0Q236 566 318 566Q400 566 466.0 531.0Q532 496 570.0 430.5Q608 365 608 279Q608 193 569.5 127.5Q531 62 464.5 27.0Q398 -8 316 -8Q234 -8 168.5 27.0Q103 62 65.5 127.0Q28 192 28 279ZM434 279Q434 346 400.5 382.0Q367 418 318 418Q268 418 235.0 382.5Q202 347 202 279Q202 212 234.5 176.0Q267 140 316 140Q365 140 399.5 176.0Q434 212 434 279Z"/>
+        <path transform="translate(181.492 50.32) scale(0.068 -0.068)" d="M274 566Q329 566 374.5 543.0Q420 520 446 481V740H617V0H446V80Q422 40 377.5 16.0Q333 -8 274 -8Q205 -8 149.0 27.5Q93 63 60.5 128.5Q28 194 28 280Q28 366 60.5 431.0Q93 496 149.0 531.0Q205 566 274 566ZM324 417Q273 417 237.5 380.5Q202 344 202 280Q202 216 237.5 178.5Q273 141 324 141Q375 141 410.5 178.0Q446 215 446 279Q446 343 410.5 380.0Q375 417 324 417Z"/>
+        <path transform="translate(226.304 50.32) scale(0.068 -0.068)" d="M585 238H198Q202 186 231.5 158.5Q261 131 304 131Q368 131 393 185H575Q561 130 524.5 86.0Q488 42 433.0 17.0Q378 -8 310 -8Q228 -8 164.0 27.0Q100 62 64.0 127.0Q28 192 28 279Q28 366 63.5 431.0Q99 496 163.0 531.0Q227 566 310 566Q391 566 454.0 532.0Q517 498 552.5 435.0Q588 372 588 288Q588 264 585 238ZM413 333Q413 377 383.0 403.0Q353 429 308 429Q265 429 235.5 404.0Q206 379 199 333Z"/>
+        <path transform="translate(266.832 50.32) scale(0.068 -0.068)" d="M233 740V0H62V740Z"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- eyebrow and tagline, aligned to the wordmark's left edge -->
+  <text class="rise d1" x="262" y="104" font-family="'SF Mono',Menlo,Consolas,'Cascadia Code',monospace" font-size="13" font-weight="700" letter-spacing="3" fill="#00d9b5">OFFICIAL HOMEBREW TAP</text>
+  <text class="rise d3" x="262" y="230" font-family="'Inter','SF Pro Text','Helvetica Neue','Segoe UI',system-ui,sans-serif" font-size="20" font-weight="500" fill="#aab4c5">Command-line tools for macOS and Linux</text>
+
+  <!-- right: terminal motif -->
+  <g class="term">
+    <rect x="768" y="62" width="348" height="196" rx="12" fill="#0e1016" stroke="#262a38"/>
+    <line x1="768.5" y1="96" x2="1115.5" y2="96" stroke="#262a38"/>
+    <circle cx="792" cy="79" r="4.5" fill="#333848"/>
+    <circle cx="811" cy="79" r="4.5" fill="#333848"/>
+    <circle cx="830" cy="79" r="4.5" fill="#333848"/>
+
+    <!-- prompt line with typing reveal -->
+    <path d="M 794 118 L 803 126 L 794 134" fill="none" stroke="#00d9b5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="814" y="131" textLength="192" lengthAdjust="spacingAndGlyphs" font-family="'SF Mono',Menlo,Consolas,'Cascadia Code',monospace" font-size="16" fill="#dde7f5">brew tap pymodel/tap</text>
+    <rect class="type-cover" x="813" y="112" width="195" height="26" fill="#0e1016"/>
+
+    <!-- output lines -->
+    <rect class="out o1" x="794" y="152" width="236" height="8" rx="4" fill="#2a2f40"/>
+    <rect class="out o2" x="794" y="172" width="176" height="8" rx="4" fill="#2a2f40"/>
+    <rect class="out o3" x="794" y="192" width="204" height="8" rx="4" fill="#463589"/>
+    <rect class="out o4" x="794" y="212" width="140" height="8" rx="4" fill="#2a2f40"/>
+
+    <!-- second prompt + blinking caret -->
+    <g class="prompt2">
+      <path d="M 794 230 L 803 238 L 794 246" fill="none" stroke="#00d9b5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect class="caret" x="814" y="228" width="11" height="19" rx="1.5" fill="#2594fb" opacity="0.9"/>
+    </g>
+  </g>
+</svg>
