@@ -5,21 +5,21 @@ class AgyFastRs < Formula
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/PyModel/agy-fast-rs/releases/download/v0.8.0/agy-fast-rs-aarch64-apple-darwin.tar.gz"
-      sha256 "bfa8b7c5d9c88ab3ef3245d1e9cef5548509025c057b2f83927ff59497f65a28"
+      url "https://github.com/PyModel/agy-fast-rs/releases/download/v0.8.1/agy-fast-rs-aarch64-apple-darwin.tar.gz"
+      sha256 "af6694511866c12137e627509d3ea3ab58573a30d4574a712185468b240ad575"
     else
-      url "https://github.com/PyModel/agy-fast-rs/releases/download/v0.8.0/agy-fast-rs-x86_64-apple-darwin.tar.gz"
-      sha256 "5a50a8729f2b46b5e6dfc085e651c3a40e0751e93ad29dd79e2af458c2dc4ad3"
+      url "https://github.com/PyModel/agy-fast-rs/releases/download/v0.8.1/agy-fast-rs-x86_64-apple-darwin.tar.gz"
+      sha256 "b6fcdf9b17acfdba3880782b18c89c6937243269ae3e3cce25d8f9da844ca543"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/PyModel/agy-fast-rs/releases/download/v0.8.0/agy-fast-rs-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "11e6954652d49050c68326e31561ecb853df5bbf1af6c4150bce0c3f33f26e6f"
+      url "https://github.com/PyModel/agy-fast-rs/releases/download/v0.8.1/agy-fast-rs-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "e2af176a55ef0836366c0765a2c5be90f531bb76f43ab93b679ea5fabf8b6fce"
     else
-      url "https://github.com/PyModel/agy-fast-rs/releases/download/v0.8.0/agy-fast-rs-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "c82de0eb3a803880567baacd3442233a380f75eb2454b3aa194d27fe0b2598c5"
+      url "https://github.com/PyModel/agy-fast-rs/releases/download/v0.8.1/agy-fast-rs-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "766d5cc31ab9d0d583f43adfc0b41917ef21b01e79883a8f907720e0f29b0e5c"
     end
   end
 
