@@ -5,21 +5,21 @@ class GeminiGateway < Formula
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/PyModel/gemini-mcp/releases/download/v0.9.1/gemini-gateway-aarch64-apple-darwin.tar.gz"
-      sha256 "1c21592d3998a62648e5f4012feb2f0b7f1f4ea5123252598d880f9701441f4f"
+      url "https://github.com/PyModel/gemini-mcp/releases/download/v0.10.0/gemini-gateway-aarch64-apple-darwin.tar.gz"
+      sha256 "65748572a4f93b6efe6cee149cac0ea0671bd865a0838be8700eebc23b1d23e8"
     else
-      url "https://github.com/PyModel/gemini-mcp/releases/download/v0.9.1/gemini-gateway-x86_64-apple-darwin.tar.gz"
-      sha256 "2d6fc30cf23e84e864d2dead06d77d990e7e580b6249786282d0340b9f887b40"
+      url "https://github.com/PyModel/gemini-mcp/releases/download/v0.10.0/gemini-gateway-x86_64-apple-darwin.tar.gz"
+      sha256 "8bc42d24601d71ca52de3ca8f6fc610b25847526503ed7ee3dc1b1b3f22b69cc"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/PyModel/gemini-mcp/releases/download/v0.9.1/gemini-gateway-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "90593de78d6065e7da9518d3b212cace17894357e13ec7fea6768fade8ed12b2"
+      url "https://github.com/PyModel/gemini-mcp/releases/download/v0.10.0/gemini-gateway-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "d8f54041948d9ad340e29cc7377405fc0110ceb2c36e3d9ec736609a8caf21da"
     else
-      url "https://github.com/PyModel/gemini-mcp/releases/download/v0.9.1/gemini-gateway-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "44e6de5a0526cb5ffa123bf8c99d90586da757bb2ccee5e169841b8d6268df43"
+      url "https://github.com/PyModel/gemini-mcp/releases/download/v0.10.0/gemini-gateway-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "47cf559f6f7112c75f8c7451566895aaa6a3d6ff692dc02db370ca6cfa5454ab"
     end
   end
 
