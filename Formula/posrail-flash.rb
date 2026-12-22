@@ -1,7 +1,7 @@
 class PosrailFlash < Formula
   desc "POS Rail verification, safety guard and agent memory tools"
   homepage "https://pymodel.com"
-  version "0.4.0"
+  version "0.5.0"
   license :cannot_represent
 
   class PrivateReleaseDownloadStrategy < CurlDownloadStrategy
@@ -40,27 +40,27 @@ class PosrailFlash < Formula
 
   on_macos do
     on_arm do
-      url "https://api.github.com/repos/elkaix/flash-project/releases/assets/921386815",
+      url "https://api.github.com/repos/elkaix/flash-project/releases/assets/922194114",
           using: PrivateReleaseDownloadStrategy
-      sha256 "d8a44c0d4806da2f1512ce5c263e588c03bf204144a2f7bc65b4e88028b82299"
+      sha256 "4151a5c1f5513648357b73c0a5887a35a8c0275e63bc86f457bedb128e7fe535"
     end
     on_intel do
-      url "https://api.github.com/repos/elkaix/flash-project/releases/assets/921386813",
+      url "https://api.github.com/repos/elkaix/flash-project/releases/assets/922194106",
           using: PrivateReleaseDownloadStrategy
-      sha256 "6e9cce8dfbdf0c2d2690fbd93e2ce87ebda9f8d785d3d7dac5859b81e62556a6"
+      sha256 "9a7b25dfa45c02e950b0e652ee9f47c52b7472f1826bc895cdf91fe2010942c6"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://api.github.com/repos/elkaix/flash-project/releases/assets/921386816",
+      url "https://api.github.com/repos/elkaix/flash-project/releases/assets/922194109",
           using: PrivateReleaseDownloadStrategy
-      sha256 "66c5e86c47aaf9bafdbaae46078ddb2ec6ca1872bfcc5f1e3817ffe47c6e57f2"
+      sha256 "b1caa030b6641446c130a23e928b06171ee03a9fb468b975c766c34e4648533c"
     end
     on_intel do
-      url "https://api.github.com/repos/elkaix/flash-project/releases/assets/921386868",
+      url "https://api.github.com/repos/elkaix/flash-project/releases/assets/922194205",
           using: PrivateReleaseDownloadStrategy
-      sha256 "060d7b5f5ce44c53f798f203f99de2656d986580cbca114e432725fd42341ba9"
+      sha256 "7207c6c4dc93b8cd80e5efd6341cf0912972fe486584b49666f26704aa892b14"
     end
   end
 
