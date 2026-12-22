@@ -28,6 +28,10 @@ class PosrailFlash < Formula
 
       raise CurlDownloadStrategyError.new(@url, "#{e.message}\n#{SIGN_IN}")
     end
+
+    def _curl_opts
+      super.merge(secrets: [@token].compact)
+    end
   end
 
   livecheck do
