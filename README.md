@@ -23,6 +23,7 @@ Official [Homebrew](https://brew.sh) formulae for [PyModel](https://github.com/P
 | [`agy-fast-rs`](https://github.com/PyModel/agy-fast-rs) | MCP server and CLI accelerator for Google Antigravity |
 | [`gemini-gateway`](https://github.com/PyModel/gemini-mcp) | Local Gemini gateway with OpenAI, Anthropic, Vertex, and MCP APIs |
 | [`pythinker-code`](https://github.com/PyModel/pythinker-code) | AI coding agent for your terminal |
+| `posrail-flash` (private) | POS Rail verification, safety guard and agent memory tools |
 
 Run the command for the tool you want:
 
@@ -30,7 +31,10 @@ Run the command for the tool you want:
 brew install pymodel/tap/agy-fast-rs
 brew install pymodel/tap/gemini-gateway
 brew install pymodel/tap/pythinker-code
+brew install pymodel/tap/posrail-flash
 ```
+
+`posrail-flash` downloads from a private repository. Run `gh auth login` first with an account that can read it. Other accounts get a sign-in message.
 
 The full name `pymodel/tap/<formula>` adds the tap and trusts only that formula. You do not need to run `brew tap` first.
 
@@ -41,6 +45,7 @@ The full name `pymodel/tap/<formula>` adds the tap and trusts only that formula.
 | `agy-fast-rs` | `agy-fast install`, then `agy-fast doctor` |
 | `gemini-gateway` | `gemini-gateway init`, then follow the [setup steps](https://github.com/PyModel/gemini-mcp#how-it-works) |
 | `pythinker-code` | `pythinker` in your project directory |
+| `posrail-flash` | `posrail-flash --help` in your POS Rail checkout |
 
 `brew info pymodel/tap/<formula>` shows the setup notes for `agy-fast-rs` and `gemini-gateway` again.
 
@@ -52,7 +57,7 @@ The full name `pymodel/tap/<formula>` adds the tap and trusts only that formula.
 | `gemini-gateway` | <a href="https://github.com/PyModel/gemini-mcp/releases/latest"><img src="https://img.shields.io/github/v/release/PyModel/gemini-mcp?style=flat-square&logo=github&logoColor=white&label=Release&color=0F172A" alt="gemini-gateway latest release"></a> | <a href="https://github.com/PyModel/gemini-mcp/releases"><img src="https://img.shields.io/github/downloads/PyModel/gemini-mcp/total?style=flat-square&logo=github&logoColor=white&label=Downloads&color=1A88FF" alt="gemini-gateway total downloads"></a> | [Changelog](https://github.com/PyModel/gemini-mcp/blob/main/CHANGELOG.md) |
 | `pythinker-code` | <a href="https://www.npmjs.com/package/@pymodel/pythinker-code"><img src="https://img.shields.io/npm/v/%40pymodel%2Fpythinker-code?style=flat-square&logo=npm&logoColor=white&label=npm&color=CB3837" alt="pythinker-code npm version"></a> | <a href="https://www.npmjs.com/package/@pymodel/pythinker-code"><img src="https://img.shields.io/npm/dt/%40pymodel%2Fpythinker-code?style=flat-square&logo=npm&logoColor=white&label=Downloads&color=1A88FF" alt="pythinker-code npm downloads"></a> | [Changelog](https://github.com/PyModel/pythinker-code/blob/main/apps/pythinker-code/CHANGELOG.md) |
 
-Each product repository publishes its own releases. Its release workflow then updates the formula here, so a new version reaches Homebrew without a manual step.
+Each product repository publishes its own releases. Its release workflow or script then updates the formula here, so a new version reaches Homebrew without a manual step.
 
 ## Update and uninstall
 
@@ -67,4 +72,4 @@ brew uninstall pymodel/tap/<formula>
 
 - **A tool does not work as expected:** open an issue in its repository: [agy-fast-rs](https://github.com/PyModel/agy-fast-rs/issues), [gemini-mcp](https://github.com/PyModel/gemini-mcp/issues), or [pythinker-code](https://github.com/PyModel/pythinker-code/issues).
 - **A formula does not install:** open an issue [here](https://github.com/PyModel/homebrew-tap/issues) with the output of `brew config` and `brew install --verbose pymodel/tap/<formula>`.
-- **You want to change a formula:** release workflows generate the files in `Formula/`, so the next release overwrites manual edits. Change the generator in the product repository.
+- **You want to change a formula:** release workflows and scripts generate the files in `Formula/`, so the next release overwrites manual edits. Change the generator in the product repository.
