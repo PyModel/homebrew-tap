@@ -5,21 +5,21 @@ class AgyFastRs < Formula
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/PyModel/agy-fast-rs/releases/download/v0.10.0/agy-fast-rs-aarch64-apple-darwin.tar.gz"
-      sha256 "93be4c5464250629ec29faa76c27b97489a879477f64293762083154358d8499"
+      url "https://github.com/PyModel/agy-fast-rs/releases/download/v0.10.1/agy-fast-rs-aarch64-apple-darwin.tar.gz"
+      sha256 "67df024658d4d416305afd477815880d05b5e888407e52aa2b9d66544b4218b9"
     else
-      url "https://github.com/PyModel/agy-fast-rs/releases/download/v0.10.0/agy-fast-rs-x86_64-apple-darwin.tar.gz"
-      sha256 "4473c30a1342ee469101fa7a4ab903d461c374fcbd6f781bda13891f560bfe25"
+      url "https://github.com/PyModel/agy-fast-rs/releases/download/v0.10.1/agy-fast-rs-x86_64-apple-darwin.tar.gz"
+      sha256 "1646729d1d9c49bc44b3303d213e9cbc5c91059df965a74394fb478d4f2036c1"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/PyModel/agy-fast-rs/releases/download/v0.10.0/agy-fast-rs-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "a508641ec6328ebfd6e43dd21aaa07b8e394125e2df508c9a5d598b4d8db39b0"
+      url "https://github.com/PyModel/agy-fast-rs/releases/download/v0.10.1/agy-fast-rs-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "8f3c4a728cc045e35be77cc396bea003ca6db904fbf73c989dd5db443146c8fe"
     else
-      url "https://github.com/PyModel/agy-fast-rs/releases/download/v0.10.0/agy-fast-rs-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "638e599b4e0824f428097a01907594fba381b12d5d2c9de651e133b0f050155b"
+      url "https://github.com/PyModel/agy-fast-rs/releases/download/v0.10.1/agy-fast-rs-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "c0333dffa4e23aacc612b81f56741e2ebf8960aaa67159a632d18920916758ef"
     end
   end
 
@@ -34,6 +34,9 @@ class AgyFastRs < Formula
       Install and enable the Antigravity plugin bundle:
         agy-fast install
         agy-fast doctor
+
+      The plugin has its own copy of the program. After an upgrade, update it with:
+        agy-fast update
     EOS
   end
 
