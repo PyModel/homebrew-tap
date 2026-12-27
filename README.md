@@ -59,6 +59,14 @@ The full name `pymodel/tap/<formula>` adds the tap and trusts only that formula.
 
 Each product repository publishes its own releases. Its release workflow or script then updates the formula here, so a new version reaches Homebrew without a manual step.
 
+### Testing private Flash releases
+
+For maintainers, protect the `flash-releases` Actions environment with a required reviewer before adding its `FLASH_RELEASES_READ_TOKEN` secret. Use a fine-grained token restricted to **Contents: read** on `PyModel/flash-releases` only. Keep it out of repository and organization secrets. Leave `tap-tests` without release access.
+
+Approve a job only after checking the current commit, the workflow and the generated formula diff. The same-repository branch must be `release/posrail-flash-vX.Y.Z` targeting `main`. The check compares the formula with the trusted base before Homebrew loads it. Only the version, four release asset IDs and their SHA-256 values may change. Update the generator and review any Ruby changes separately.
+
+Both platforms run the full Homebrew formula test. The downloader uses Homebrew's token. The online audit uses a temporary curl configuration scoped to `api.github.com`. A missing credential or an unexpected package selection stops the release. Run `bash .github/scripts/test-flash-release.sh` locally to exercise the restrictions without any credentials.
+
 ## Update and uninstall
 
 ```sh
