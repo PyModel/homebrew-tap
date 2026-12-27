@@ -57,7 +57,15 @@ The full name `pymodel/tap/<formula>` adds the tap and trusts only that formula.
 | `gemini-gateway` | <a href="https://github.com/PyModel/gemini-mcp/releases/latest"><img src="https://img.shields.io/github/v/release/PyModel/gemini-mcp?style=flat-square&logo=github&logoColor=white&label=Release&color=0F172A" alt="gemini-gateway latest release"></a> | <a href="https://github.com/PyModel/gemini-mcp/releases"><img src="https://img.shields.io/github/downloads/PyModel/gemini-mcp/total?style=flat-square&logo=github&logoColor=white&label=Downloads&color=1A88FF" alt="gemini-gateway total downloads"></a> | [Changelog](https://github.com/PyModel/gemini-mcp/blob/main/CHANGELOG.md) |
 | `pythinker-code` | <a href="https://www.npmjs.com/package/@pymodel/pythinker-code"><img src="https://img.shields.io/npm/v/%40pymodel%2Fpythinker-code?style=flat-square&logo=npm&logoColor=white&label=npm&color=CB3837" alt="pythinker-code npm version"></a> | <a href="https://www.npmjs.com/package/@pymodel/pythinker-code"><img src="https://img.shields.io/npm/dt/%40pymodel%2Fpythinker-code?style=flat-square&logo=npm&logoColor=white&label=Downloads&color=1A88FF" alt="pythinker-code npm downloads"></a> | [Changelog](https://github.com/PyModel/pythinker-code/blob/main/apps/pythinker-code/CHANGELOG.md) |
 
-Each product repository publishes its own releases. Its release workflow or script then updates the formula here, so a new version reaches Homebrew without a manual step.
+Each product repository publishes its own releases and generates the formula update automatically. Flash also requires a maintainer to approve access to its private downloads for each release pull request.
+
+### Testing private Flash releases
+
+For maintainers, protect the `flash-releases` Actions environment with a required reviewer before adding its `FLASH_RELEASES_READ_TOKEN` secret. Use a fine-grained token restricted to **Contents: read** on `PyModel/flash-releases` only. Keep it out of repository and organization secrets. Leave `tap-tests` without release access.
+
+Approve a job only after checking the current commit, the workflow and the generated formula diff. The same-repository branch must be `release/posrail-flash-vX.Y.Z` targeting `main`. The check compares the formula with the trusted base before Homebrew loads it. Only the version, four release asset IDs and their SHA-256 values may change. Update the generator and review any Ruby changes separately.
+
+Both platforms run the full Homebrew formula test. The downloader uses Homebrew's token. The online audit uses a temporary curl configuration scoped to `api.github.com`. A missing credential or an unexpected package selection stops the release. Run `bash .github/scripts/test-flash-release.sh` locally to exercise the restrictions without any credentials.
 
 ## Update and uninstall
 
