@@ -7,6 +7,7 @@ on:
     branches:
       - main
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
 
 permissions: {}
 
@@ -22,10 +23,19 @@ jobs:
   test-bot:
     # The main ruleset requires these job names.
     name: test (${{ matrix.os }})
+    environment:
+      name: ${{ matrix.access }}
+      deployment: false
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-26]
+        os: [macos-26, ubuntu-latest]
+        access:
+          - >-
+            ${{ github.event_name == 'pull_request' && github.base_ref == 'main' &&
+                github.event.pull_request.head.repo.id == github.event.repository.id &&
+                startsWith(github.head_ref, 'release/posrail-flash-v') &&
+                'flash-releases' || 'tap-tests' }}
         include:
           - os: ubuntu-latest
             container:
@@ -41,9 +51,24 @@ jobs:
       pull-requests: read
     steps:
       - name: Set up Homebrew
+        id: homebrew
         uses: Homebrew/actions/setup-homebrew@9938643fc0d849caeb9950072e7d54294e160eb2 # 2026.12.14.1
         with:
           token: ${{ github.token }}
+
+      - name: Check the generated Flash update before loading any formula
+        id: flash
+        if: matrix.access == 'flash-releases'
+        working-directory: ${{ steps.homebrew.outputs.repository-path }}
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git show "$BASE_SHA:.github/scripts/check-flash-release.sh" |
+            bash -s -- "$BASE_SHA" "$GITHUB_HEAD_REF"
+
+      - name: Test Flash release restrictions
+        working-directory: ${{ steps.homebrew.outputs.repository-path }}
+        run: bash .github/scripts/test-flash-release.sh
 
       - run: brew test-bot --only-cleanup-before
 
@@ -55,13 +80,16 @@ jobs:
         id: packages-detect
         if: github.event_name == 'pull_request'
 
-      - run: |
-          brew test-bot --only-formulae \
-            --testing-formulae="$TESTING_FORMULAE" \
-            --added-formulae="$ADDED_FORMULAE" \
-            --deleted-formulae="$DELETED_FORMULAE"
-        if: steps.packages-detect.outputs.testing_formulae || steps.packages-detect.outputs.deleted_formulae
+      - name: Test changed formulae
+        if: >-
+          steps.flash.outcome == 'success' || steps.packages-detect.outputs.testing_formulae ||
+          steps.packages-detect.outputs.deleted_formulae
+        shell: bash -euo pipefail {0}
+        working-directory: ${{ steps.homebrew.outputs.repository-path }}
         env:
+          FLASH_RELEASE: ${{ steps.flash.outcome == 'success' }}
+          FLASH_RELEASES_READ_TOKEN: ${{ steps.flash.outcome == 'success' && secrets.FLASH_RELEASES_READ_TOKEN || '' }}
           TESTING_FORMULAE: ${{ steps.packages-detect.outputs.testing_formulae }}
           ADDED_FORMULAE: ${{ steps.packages-detect.outputs.added_formulae }}
           DELETED_FORMULAE: ${{ steps.packages-detect.outputs.deleted_formulae }}
+        run: bash .github/scripts/test-formulae.sh
