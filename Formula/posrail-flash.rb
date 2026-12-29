@@ -1,7 +1,7 @@
 class PosrailFlash < Formula
   desc "POS Rail verification, safety guard and agent memory tools"
   homepage "https://pymodel.com"
-  version "0.6.7"
+  version "0.6.8"
   license :cannot_represent
 
   class PrivateReleaseDownloadStrategy < CurlDownloadStrategy
@@ -42,27 +42,27 @@ class PosrailFlash < Formula
 
   on_macos do
     on_arm do
-      url "https://api.github.com/repos/PyModel/flash-releases/releases/assets/950248174",
+      url "https://api.github.com/repos/PyModel/flash-releases/releases/assets/952676856",
           using: PrivateReleaseDownloadStrategy
-      sha256 "e986b4bf1ac291c394ddfbc3a0b548dd861e164ca6b8f1bfcb5de0b4640b82c8"
+      sha256 "ab7c74f107af7d71d124c7137cbfe44c36497a054120dd2f8c108e9f7610708a"
     end
     on_intel do
-      url "https://api.github.com/repos/PyModel/flash-releases/releases/assets/950248227",
+      url "https://api.github.com/repos/PyModel/flash-releases/releases/assets/952676905",
           using: PrivateReleaseDownloadStrategy
-      sha256 "df85e8aa599dc1c5e85ca6f34a93a31097784fd2c121a5da6f400eea4d52a409"
+      sha256 "23d364ba08d8663d291a5d6705c3cdf82e2b646739ec894bb26012b862518c79"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://api.github.com/repos/PyModel/flash-releases/releases/assets/950248172",
+      url "https://api.github.com/repos/PyModel/flash-releases/releases/assets/952676862",
           using: PrivateReleaseDownloadStrategy
-      sha256 "885de5a7f71389e7c856ff692c038451f9449387f6cb85047b4fefbbfe4663ff"
+      sha256 "217c59d4d4559a92ef9c618b4f6ef9c1a0933b909c4d0393cd2831df3b1c464d"
     end
     on_intel do
-      url "https://api.github.com/repos/PyModel/flash-releases/releases/assets/950248230",
+      url "https://api.github.com/repos/PyModel/flash-releases/releases/assets/952676911",
           using: PrivateReleaseDownloadStrategy
-      sha256 "1308740ae262608a3059b4d01a7056e039e1e8697fda61cb3eb6f975663abc0e"
+      sha256 "29ec5d3e18309ec4e40f6f6b7e8eb23dd8804f46695f6726031aac6edf79b2ae"
     end
   end
 
