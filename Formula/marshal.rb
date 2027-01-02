@@ -1,25 +1,25 @@
 class Marshal < Formula
   desc "Render concise, accessible coding-agent reports and manage Marshal plugins"
   homepage "https://github.com/PyModel/Marshal"
-  version "0.2.0"
+  version "0.3.0"
   if OS.mac?
     if Hardware::CPU.arm?
-      url "https://github.com/PyModel/Marshal/releases/download/v0.2.0/marshal-aarch64-apple-darwin.tar.gz"
-      sha256 "1d7887745ee013d3ea720afe29a8680351adc2d6eedfcede2274350508399be9"
+      url "https://github.com/PyModel/Marshal/releases/download/v0.3.0/marshal-aarch64-apple-darwin.tar.gz"
+      sha256 "b772b017f1fd1a00b2b8688dc795f455dd05b760a3ae9b1dd427b0abe6dcb76e"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/PyModel/Marshal/releases/download/v0.2.0/marshal-x86_64-apple-darwin.tar.gz"
-      sha256 "8186a2f13a593730b25b2124cf00685905397c0d0e3541815d8cfa0c55322551"
+      url "https://github.com/PyModel/Marshal/releases/download/v0.3.0/marshal-x86_64-apple-darwin.tar.gz"
+      sha256 "ed35845da56fe88234055a3ef8420c7ec81ccec6fb75269cbead7a53890cc12d"
     end
   end
   if OS.linux?
     if Hardware::CPU.arm?
-      url "https://github.com/PyModel/Marshal/releases/download/v0.2.0/marshal-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "188cefeb2c64378322c37142598e1809952fc43c380ff108fc55ac4a3e8b9c62"
+      url "https://github.com/PyModel/Marshal/releases/download/v0.3.0/marshal-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "4a472b946d9fa9b71c04981a9971252732ab7ae2f8f308bbbea1a93182117cfb"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/PyModel/Marshal/releases/download/v0.2.0/marshal-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "fea53c08688058d1858c9d378d9cacc7016088dfe230f9d2e58a6fe902acfa24"
+      url "https://github.com/PyModel/Marshal/releases/download/v0.3.0/marshal-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "e9045db02b3c86dca13c365d3eb370aeb3c003937bd4a2f0b78a4e25ea1d64f2"
     end
   end
   license "MIT"
